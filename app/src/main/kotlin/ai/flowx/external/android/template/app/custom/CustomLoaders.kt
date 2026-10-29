@@ -159,7 +159,7 @@ private class AnimatedLoaderViewModel() : ViewModel() {
                         ?.let { randomText ->
                             // try to query for the substitution tag
                             if (this@AnimatedLoaderViewModel::flowxScope.isInitialized) {
-                                flowxScope.replaceSubstitutionTag(randomText)
+                                flowxScope.getSubstitutionTagContent(randomText)
                             } else {
                                 randomText
                             }
@@ -173,7 +173,7 @@ private class AnimatedLoaderViewModel() : ViewModel() {
                         ?.let { randomImage ->
                             // try to query for the media resource url
                             if (this@AnimatedLoaderViewModel::flowxScope.isInitialized) {
-                                flowxScope.getMediaResourceUrl(randomImage)
+                                flowxScope.getMediaItemUrl(randomImage)
                             } else {
                                 null
                             }

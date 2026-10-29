@@ -1,6 +1,6 @@
 package ai.flowx.external.android.template.app
 
-import ai.flowx.android.sdk.api.CloseModalProcessScope
+import ai.flowx.android.sdk.api.ProjectScope
 import ai.flowx.android.sdk.main.Flowx
 import ai.flowx.external.android.template.app.extensions.findActivity
 import android.content.BroadcastReceiver
@@ -66,7 +66,7 @@ class ProcessActivity : ComponentActivity() {
                 }
             }
 
-            var closeModalProcessScope by remember { mutableStateOf<CloseModalProcessScope?>(null) }
+            var projectScope by remember { mutableStateOf<ProjectScope?>(null) }
             val showCloseModalProcessAlert = remember { mutableStateOf(false) }
             val uiState by vm.uiState.collectAsStateWithLifecycle()
             Box(modifier = Modifier.safeDrawingPadding()) {
@@ -82,11 +82,11 @@ class ProcessActivity : ComponentActivity() {
                     },
                     onCloseProcessModalFunc = { processName ->
                         // NOTE: possible handling could involve doing something differently based on the `processName` value
-                        closeModalProcessScope = this
+                        projectScope = this
                         showCloseModalProcessAlert.value = true
                     },
                 )
-                closeModalProcessScope?.CloseModalProcessConfirmAlert(show = showCloseModalProcessAlert)
+                projectScope?.CloseModalProcessConfirmAlert(show = showCloseModalProcessAlert)
             }
         }
     }
@@ -100,7 +100,7 @@ class ProcessActivity : ComponentActivity() {
         uiState: ProcessViewModel.UiState,
         onProcessStarted: ((String) -> Unit)? = null,
         onProcessEnded: (() -> Unit)? = null,
-        onCloseProcessModalFunc: (CloseModalProcessScope.(processName: String) -> Unit)? = null,
+        onCloseProcessModalFunc: (ProjectScope.(processName: String) -> Unit)? = null,
     ) {
         when {
             !uiState.workspaceId.isNullOrBlank() && !uiState.projectId.isNullOrBlank() && !uiState.processName.isNullOrBlank() -> {
@@ -111,7 +111,7 @@ class ProcessActivity : ComponentActivity() {
                     isModal = true,
                     onProcessStarted = onProcessStarted?.let { fn -> { fn.invoke(it) } },
                     onProcessEnded = onProcessEnded?.let { fn -> { fn.invoke() } },
-                    closeModalFunc = { processName -> onCloseProcessModalFunc?.invoke(this, processName) },
+                    onDismissRequested = { processName -> onCloseProcessModalFunc?.invoke(this, processName) },
                 ).invoke()
             }
             !uiState.processUuid.isNullOrBlank() -> {
@@ -119,14 +119,14 @@ class ProcessActivity : ComponentActivity() {
                     processUuid = uiState.processUuid,
                     isModal = true,
                     onProcessEnded = { onProcessEnded?.invoke() },
-                    closeModalFunc = { processName -> onCloseProcessModalFunc?.invoke(this, processName) },
+                    onDismissRequested = { processName -> onCloseProcessModalFunc?.invoke(this, processName) },
                 ).invoke()
             }
         }
     }
 
     @Composable
-    private fun CloseModalProcessScope.CloseModalProcessConfirmAlert(show: MutableState<Boolean>) {
+    private fun ProjectScope.CloseModalProcessConfirmAlert(show: MutableState<Boolean>) {
         if (show.value) {
             val context = LocalContext.current
             AlertDialog(
@@ -134,7 +134,7 @@ class ProcessActivity : ComponentActivity() {
                 title = null,
                 text = {
                     Text(
-                        this@CloseModalProcessConfirmAlert.replaceSubstitutionTag("@@close_message")
+                        this@CloseModalProcessConfirmAlert.getSubstitutionTagContent("@@close_message")
                                 .takeUnless { it.isBlank() }
                             ?: "Are you sure you want to close the process?"
                     )

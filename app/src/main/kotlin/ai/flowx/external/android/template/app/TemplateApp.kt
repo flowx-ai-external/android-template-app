@@ -5,8 +5,6 @@ import ai.flowx.android.sdk.api.analytics.Event
 import ai.flowx.android.sdk.main.Flowx
 import ai.flowx.android.sdk.main.FlowxOwner
 import ai.flowx.external.android.template.app.custom.CustomComponentsProviderImpl
-import ai.flowx.external.android.template.app.custom.CustomLoadersProviderImpl
-import ai.flowx.external.android.template.app.custom.CustomStepperHeaderProviderImpl
 import android.app.Application
 import android.content.Intent
 import android.content.pm.ApplicationInfo
@@ -27,7 +25,7 @@ class TemplateApp : Application(), FlowxOwner {
             config = object : Config {
                 override val organizationId = "your-organization-id" // TODO SETUP: configure your organization
                 override val baseUrl = Env.baseUrl
-                override val imageBaseUrl = Env.imageBaseUrl
+                override val assetsBaseUrl = Env.assetsBaseUrl
                 override val enginePath = Env.enginePath
                 override val language = "en"
                 override val locale = Locale.getDefault()

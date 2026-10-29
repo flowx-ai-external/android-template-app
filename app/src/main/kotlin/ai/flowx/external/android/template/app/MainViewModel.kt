@@ -68,7 +68,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 }
                 r.isFailure -> {
-                    Flowx.getInstance().setAccessToken(null)
                     Log.e("Network exception:", r.exceptionOrNull().toString())
                 }
             }
@@ -89,7 +88,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }.exceptionOrNull()?.let {
                     Log.e("Network", it.toString())
                 }
-                Flowx.getInstance().setAccessToken(null) // clear SDK token, no matter what
             }
         }
         storage.clear() // cleanup access data from persistence, no matter what

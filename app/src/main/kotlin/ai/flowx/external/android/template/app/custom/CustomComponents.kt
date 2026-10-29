@@ -147,7 +147,7 @@ class MyCustomComponentViewModel(
     fun executeSomeRealAction() {
         actions["someRealAction"]?.let {
             if (this@MyCustomComponentViewModel::flowxScope.isInitialized) {
-                flowxScope.executeAction(
+                flowxScope.runAction(
                     action = it,
                     params = JSONObject() // e.g. JSONObject("{\"someParameter\": \"someValue\"}")
                 )

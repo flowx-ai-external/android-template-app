@@ -79,7 +79,7 @@ The key configuration areas are detailed below:
     object Env {
         // Platform data:
         const val baseUrl = "your_base_url"
-        const val imageBaseUrl = "your_image_base_url"
+        const val assetsBaseUrl = "your_image_base_url"
         const val enginePath = "your_engine_path"
     
         // Keycloak data:
